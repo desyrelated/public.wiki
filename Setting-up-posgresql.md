@@ -35,3 +35,16 @@ Now we are able able to use `psql` command using this
 ```bash
 psql -U postgres
 ```
+  
+within the psql we can add new user (role) to postgres  
+  
+```sql
+CREATE ROLE pitzdaq WITH LOGIN PASSWORD 'ask-for-password' CREATEDB;
+```
+  
+We provide CREATEDB role to this new user.  
+Another thing that we do from this psql session is to create DB and set pitzdaq as an owner to this.  
+  
+```sql
+CREATE DATABASE pitzdaq OWNER pitzdaq;
+```
