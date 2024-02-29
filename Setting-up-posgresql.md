@@ -26,3 +26,12 @@ to
 ```conf
 local   all             all                                     trust
 ```
+  
+  
+## Adding password for initial postgres user    
+  
+Now we are able able to use `psql` command using this   
+  
+```bash
+psql -U postgres
+```
