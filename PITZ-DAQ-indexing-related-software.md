@@ -6,4 +6,4 @@ All tools are located in the directory ``/export/doocs/bin``
   
 ## To setup all tables and fill static data 
   
-use the tool 
+use the tool `pitzdaq_db_creator`
