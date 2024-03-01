@@ -16,4 +16,12 @@ CREATE TABLE collector_type (
   name TEXT UNIQUE NOT NULL,
   CHECK (id BETWEEN 1 AND 3)
 );
+```  
+### insert values to this table  
+```sql  
+INSERT INTO collector_type (id, name)
+VALUES
+  (1, 'udpmulticast'),
+  (2, 'zmq_subscription'),
+  (3, 'doocs_request_reply');
 ```
