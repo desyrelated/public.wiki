@@ -73,4 +73,34 @@ CREATE TABLE data_part (
   FOREIGN KEY (entry_id) REFERENCES entry(id),
   FOREIGN KEY (file_id) REFERENCES data_file(id)
 );
-```
+```  
+  
+  
+## Create trigger functions  
+  
+For now steps after this should be skipped
+  
+#### Function to prevent unwanted insertion  
+  
+```sql
+CREATE OR REPLACE FUNCTION check_row_count_in_insert() 
+RETURNS TRIGGER AS $$ 
+DECLARE
+    max_rows INT; 
+    table_name TEXT; 
+    row_count INT; 
+BEGIN 
+    max_rows := TG_ARGV[0]::INT; -- Convert first argument to integer 
+    table_name := TG_ARGV[1]::TEXT; -- Convert second argument to text 
+ 
+    -- Using EXECUTE for dynamic SQL. Be cautious to avoid SQL injection.  
+    EXECUTE format('SELECT COUNT(*) FROM %I', table_name) INTO row_count;  
+  
+    IF row_count >= max_rows THEN  
+        RAISE EXCEPTION 'Table can only contain up to % rows', max_rows;  
+    END IF;  
+  
+    RETURN NEW;  
+END;  
+$$ LANGUAGE plpgsql;
+```  
