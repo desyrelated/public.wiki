@@ -1,14 +1,12 @@
 ```sql  
--- 1. data_type  
-  
+-- 1. data_type   
 CREATE TABLE data_type (
   id INT PRIMARY KEY,
   name TEXT UNIQUE NOT NULL,
   handler TEXT NOT NULL
 );
   
--- 2. collector_type  
-  
+-- 2. collector_type   
 CREATE TABLE collector_type (
   id INT PRIMARY KEY,
   name TEXT UNIQUE NOT NULL,
@@ -22,14 +20,12 @@ VALUES
   (3, 'doocs_request_reply');
   
 -- 3. host  
-  
 CREATE TABLE host (
   id SERIAL PRIMARY KEY,
   name TEXT UNIQUE NOT NULL
 );
   
 -- 4. collector  
-  
 CREATE TABLE collector (
   id SERIAL PRIMARY KEY,
   name TEXT UNIQUE NOT NULL,
@@ -41,7 +37,6 @@ CREATE TABLE collector (
 );
   
 -- 5. entry  
-  
 CREATE TABLE entry (
   id SERIAL PRIMARY KEY,
   name TEXT UNIQUE NOT NULL,
@@ -51,5 +46,14 @@ CREATE TABLE entry (
   created_at BIGINT,
   expires_at BIGINT,
   FOREIGN KEY (collector_id) REFERENCES collector(id)
+);
+  
+-- 6. data_file
+CREATE TABLE data_file (
+  id SERIAL PRIMARY KEY,
+  path TEXT UNIQUE NOT NULL,
+  creator_collector_id INT,
+  file_creation_epoch_sec BIGINT,
+  FOREIGN KEY (creator_collector_id) REFERENCES collector(id)
 );
 ```
