@@ -78,7 +78,6 @@ CREATE TABLE data_part (
   
 ## Create trigger functions and trigger   
   
-For now steps after this should be skipped
   
 #### Function to prevent unwanted insertion  
   
