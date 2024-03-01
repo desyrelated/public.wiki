@@ -56,4 +56,19 @@ CREATE TABLE data_file (
   file_creation_epoch_sec BIGINT,
   FOREIGN KEY (creator_collector_id) REFERENCES collector(id)
 );
+
+-- 7. data_part
+CREATE TABLE data_file (
+  id SERIAL PRIMARY KEY,
+  entry_id INT NOT NULL,
+  file_id INT NOT NULL,
+  first_event_number BIGINT NOT NULL,
+  last_event_number BIGINT NOT NULL,
+  first_epoch_second BIGINT NOT NULL,
+  last_epoch_second BIGINT NOT NULL,
+  number INT,
+  UNIQUE(entry_id, file_id),  -- we have other unique pairs also, but let's skip for now
+  FOREIGN KEY (entry_id) REFERENCES entry(id),
+  FOREIGN KEY (file_id) REFERENCES data_file(id)
+);
 ```
