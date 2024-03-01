@@ -30,12 +30,22 @@ There we should replace the line
   
 ```conf
 local   all             all                                     peer
+host    all             all             127.0.0.1/32            ident
+host    all             all             ::1/128                 md5
 ```
 
 to  
   
 ```conf
 local   all             all                                     trust
+host    all             all             127.0.0.1/32            md5
+host    all             all             ::1/128                 md5
+```
+  
+then  
+  
+```bash
+systemctl reload postgresql.service
 ```
   
   
