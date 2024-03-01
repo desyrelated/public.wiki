@@ -128,7 +128,6 @@ $$ LANGUAGE plpgsql;
 -- Create trigger to limit deletion from collector_type    
 CREATE TRIGGER trigger_check_row_count_during_deletion_from_collector_type 
 BEFORE DELETE ON collector_type 
-FOR EACH ROW EXECUTE PROCEDURE check_row_count_in_delete
-(3, 'collector_type');
+FOR EACH ROW EXECUTE PROCEDURE check_row_count_in_delete(3, 'collector_type');
 
 ```
