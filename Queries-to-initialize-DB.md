@@ -104,3 +104,28 @@ BEGIN
 END;  
 $$ LANGUAGE plpgsql;
 ```  
+  
+#### Function to prevent unwanted deletion  
+  
+```sql
+CREATE OR REPLACE FUNCTION check_row_count_in_delete()  
+RETURNS TRIGGER AS $$  
+DECLARE  
+    min_rows INT;  
+    table_name TEXT;  
+    row_count INT;  
+BEGIN  
+    min_rows := TG_ARGV[0]::INT; -- Convert first argument to integer  
+    table_name := TG_ARGV[1]::TEXT; -- Convert second argument to text  
+  
+    -- Using EXECUTE for dynamic SQL. Be cautious to avoid SQL injection.  
+    EXECUTE format('SELECT COUNT(*) FROM %I', table_name) INTO row_count;  
+  
+    IF row_count <= min_rows THEN  
+        RAISE EXCEPTION 'Table can only contain minimum % rows', min_rows;  
+    END IF;  
+  
+    RETURN NEW;  
+END;  
+$$ LANGUAGE plpgsql;
+```
