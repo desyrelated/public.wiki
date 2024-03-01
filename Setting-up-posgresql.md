@@ -71,3 +71,12 @@ Another thing that we do from this psql session is to create DB and set pitzdaq 
 ```sql
 CREATE DATABASE pitzdaq OWNER pitzdaq;
 ```
+  
+  
+## Filling DB with the data  
+  
+```bash
+pg_restore -U pitzdaq -d pitzdaq backup.sql
+```
+  
+We will keep our backups in the DCache
