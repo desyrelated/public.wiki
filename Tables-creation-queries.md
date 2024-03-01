@@ -12,7 +12,7 @@ CREATE TABLE data_type (
   
 ```sql
 CREATE TABLE collector_type (
-  id SERIAL PRIMARY KEY,
+  id INT PRIMARY KEY,
   name TEXT UNIQUE NOT NULL,
   CHECK (id BETWEEN 1 AND 3)
 );
