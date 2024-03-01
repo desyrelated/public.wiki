@@ -7,6 +7,12 @@ Before you will run and postgres application will be nice to setup following env
 export PSQL_HISTORY=/export/doocs/server/daq_indexing_server/.psql_history
 ```
   
+### To backup indexing DB  
+  
+```bash
+pg_dump -U pitzdaq -W -F c -f /export/doocs/server/daq_indexing_server/backup.sql pitzdaq
+```
+  
   
 ## Setup the service  
 
