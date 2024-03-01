@@ -1,0 +1,1 @@
+Before any software can be used, postgres should be configured properly. See 
