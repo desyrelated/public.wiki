@@ -48,3 +48,18 @@ CREATE TABLE collector (
   FOREIGN KEY (host_id) REFERENCES host(id)
 );
 ```
+  
+## 5. entry  
+  
+```sql
+CREATE TABLE entry (
+  id SERIAL PRIMARY KEY,
+  name TEXT UNIQUE NOT NULL,
+  collector_id INT NOT NULL,
+  is_active BOOLEAN NOT NULL,
+  collect_address TEXT,
+  created_at BIGINT,
+  expires_at BIGINT,
+  FOREIGN KEY (collector_id) REFERENCES collector(id)
+);
+```
