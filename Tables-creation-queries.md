@@ -7,3 +7,13 @@ CREATE TABLE data_type (
   handler TEXT NOT NULL
 );
 ```
+  
+## 2. collector_type  
+  
+```sql
+CREATE TABLE collector_type (
+  id SERIAL PRIMARY KEY,
+  name TEXT UNIQUE NOT NULL,
+  CHECK (id BETWEEN 1 AND 3)
+);
+```
