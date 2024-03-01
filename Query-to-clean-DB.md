@@ -1,4 +1,5 @@
 ```sql
+DROP TABLE data_file;
 DROP TABLE entry;
 DROP TABLE collector;
 DROP TABLE host;
