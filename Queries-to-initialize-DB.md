@@ -58,7 +58,7 @@ CREATE TABLE data_file (
 );
 
 -- 7. data_part
-CREATE TABLE data_file (
+CREATE TABLE data_part (
   id SERIAL PRIMARY KEY,
   entry_id INT NOT NULL,
   file_id INT NOT NULL,
