@@ -76,7 +76,7 @@ CREATE TABLE data_part (
 ```  
   
   
-## Create trigger functions  
+## Create trigger functions and trigger   
   
 For now steps after this should be skipped
   
@@ -128,4 +128,13 @@ BEGIN
     RETURN NEW;  
 END;  
 $$ LANGUAGE plpgsql;
+```
+  
+#### Create trigger to limit deletion from collector_type  
+  
+```sql
+CREATE TRIGGER trigger_check_row_count_during_deletion_from_collector_type 
+BEFORE DELETE ON collector_type 
+FOR EACH ROW EXECUTE PROCEDURE check_row_count_in_delete
+(3, 'collector_type');
 ```
