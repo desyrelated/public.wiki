@@ -25,3 +25,26 @@ VALUES
   (2, 'zmq_subscription'),
   (3, 'doocs_request_reply');
 ```
+  
+## 3. host  
+  
+```sql
+CREATE TABLE host (
+  id SERIAL PRIMARY KEY,
+  name TEXT UNIQUE NOT NULL
+);
+```
+  
+## 4. collector  
+  
+```sql
+CREATE TABLE collector (
+  id SERIAL PRIMARY KEY,
+  name TEXT UNIQUE NOT NULL,
+  type_id INT NOT NULL,
+  doocs_address TEXT,
+  host_id INT NOT NULL,
+  FOREIGN KEY (type_id) REFERENCES collector_type(id),
+  FOREIGN KEY (host_id) REFERENCES host(id)
+);
+```
