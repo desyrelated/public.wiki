@@ -1,6 +1,11 @@
 ## Introduction  
   
-We have to setup postgresql for keeping indexes to PITZ DAQ data  
+We have to setup postgresql for keeping indexes to PITZ DAQ data.  
+Before you will run and postgres application will be nice to setup following environment variable  
+  
+```bash
+export PSQL_HISTORY=/export/doocs/server/daq_indexing_server/.psql_history
+```
   
   
 ## Setup the service  
