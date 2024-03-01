@@ -1,3 +1,5 @@
+## Create tables  
+  
 ```sql  
 -- 1. data_type   
 CREATE TABLE data_type (
