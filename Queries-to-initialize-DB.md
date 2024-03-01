@@ -50,12 +50,14 @@ CREATE TABLE collector (
 CREATE TABLE entry (
   id SERIAL PRIMARY KEY,
   name TEXT UNIQUE NOT NULL,
-  collector_id INT NOT NULL,
+  type_id INT,
+  collector_id INT,
   is_active BOOLEAN NOT NULL,
   collect_address TEXT,
   created_at BIGINT,
   expires_at BIGINT,
-  FOREIGN KEY (collector_id) REFERENCES collector(id)
+  FOREIGN KEY (collector_id) REFERENCES collector(id),
+  FOREIGN KEY (type_id) REFERENCES data_type(id)
 );
   
 -- 6. data_file
