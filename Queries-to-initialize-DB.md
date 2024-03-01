@@ -79,9 +79,9 @@ CREATE TABLE data_part (
 ## Create trigger functions and trigger   
   
   
-#### Function to prevent unwanted insertion  
-  
-```sql
+```sql  
+
+-- Function to prevent unwanted insertion    
 CREATE OR REPLACE FUNCTION check_row_count_in_insert() 
 RETURNS TRIGGER AS $$ 
 DECLARE
@@ -102,11 +102,8 @@ BEGIN
     RETURN NEW;  
 END;  
 $$ LANGUAGE plpgsql;
-```  
   
-#### Function to prevent unwanted deletion  
-  
-```sql
+-- Function to prevent unwanted deletion    
 CREATE OR REPLACE FUNCTION check_row_count_in_delete()  
 RETURNS TRIGGER AS $$  
 DECLARE  
@@ -127,13 +124,11 @@ BEGIN
     RETURN NEW;  
 END;  
 $$ LANGUAGE plpgsql;
-```
   
-#### Create trigger to limit deletion from collector_type  
-  
-```sql
+-- Create trigger to limit deletion from collector_type    
 CREATE TRIGGER trigger_check_row_count_during_deletion_from_collector_type 
 BEFORE DELETE ON collector_type 
 FOR EACH ROW EXECUTE PROCEDURE check_row_count_in_delete
 (3, 'collector_type');
+
 ```
