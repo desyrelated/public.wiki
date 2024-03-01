@@ -1,6 +1,14 @@
-## Create tables  
+## Introduction  
+  
+We will create tables, functions and triggers  
+  
+  
+## SQL queries  
   
 ```sql  
+
+-- creating tables  
+
 -- 1. data_type   
 CREATE TABLE data_type (
   id INT PRIMARY KEY,
@@ -72,15 +80,10 @@ CREATE TABLE data_part (
   UNIQUE(entry_id, file_id),  -- we have other unique pairs also, but let's skip for now
   FOREIGN KEY (entry_id) REFERENCES entry(id),
   FOREIGN KEY (file_id) REFERENCES data_file(id)
-);
-```  
+);  
   
+-- Create trigger functions and trigger   
   
-## Create trigger functions and trigger   
-  
-  
-```sql  
-
 -- Function to prevent unwanted insertion    
 CREATE OR REPLACE FUNCTION check_row_count_in_insert() 
 RETURNS TRIGGER AS $$ 
