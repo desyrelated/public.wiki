@@ -5,6 +5,9 @@ DROP TRIGGER IF EXISTS trigger_check_row_count_during_deletion_from_collector_ty
 DROP FUNCTION IF EXISTS check_row_count_in_delete();
 DROP FUNCTION IF EXISTS check_row_count_in_insert();
 ```  
+  
+  
+## DROP tables  
 
 ```sql
 DROP TABLE data_part;
