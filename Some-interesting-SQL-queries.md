@@ -1,13 +1,26 @@
+## Get first 10 entries in our system  
+  
 ```sql
 SELECT 
-  entry.name as entry, data_type.name as type, 
-  collector.name as collector, 
-  collector_type.name as collector_type,
+  entry.name AS entry, data_type.name AS type, 
+  collector.name AS collector, 
+  collector_type.name AS collector_type,
   entry.collect_address, 
-  to_timestamp(entry.created_at) as created_at
+  to_timestamp(entry.created_at) AS created_at
 FROM entry 
 JOIN data_type ON data_type.id=entry.type_id 
 JOIN collector ON collector.id=entry.collector_id
 JOIN collector_type ON collector_type.id=collector.type_id
 LIMIT 10 OFFSET 0;
+```
+  
+## Get the list of all collectors  
+```sql
+SELECT 
+  collector.name AS collector, 
+  collector_type.name AS type, 
+  host.name AS host 
+FROM collector 
+JOIN collector_type ON collector_type.id=collector.type_id
+JOIN host ON host.id=collector.host_id;
 ```
