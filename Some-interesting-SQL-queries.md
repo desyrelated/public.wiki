@@ -1,5 +1,15 @@
-## Get first 10 entries in our system  
-  
+## Get the list of all collectors  
+```sql
+SELECT 
+  collector.name AS collector, 
+  collector_type.name AS type, 
+  host.name AS host 
+FROM collector 
+JOIN collector_type ON collector_type.id=collector.type_id
+JOIN host ON host.id=collector.host_id;
+```
+
+## Get first 10 entries in our system   
 ```sql
 SELECT 
   entry.name AS entry, data_type.name AS type, 
@@ -12,15 +22,4 @@ JOIN data_type ON data_type.id=entry.type_id
 JOIN collector ON collector.id=entry.collector_id
 JOIN collector_type ON collector_type.id=collector.type_id
 LIMIT 10 OFFSET 0;
-```
-  
-## Get the list of all collectors  
-```sql
-SELECT 
-  collector.name AS collector, 
-  collector_type.name AS type, 
-  host.name AS host 
-FROM collector 
-JOIN collector_type ON collector_type.id=collector.type_id
-JOIN host ON host.id=collector.host_id;
 ```
