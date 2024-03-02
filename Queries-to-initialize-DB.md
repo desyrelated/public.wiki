@@ -54,6 +54,7 @@ CREATE TABLE entry (
   collector_id INT,
   is_active BOOLEAN NOT NULL,
   collect_address TEXT,
+  additional_data TEXT,
   created_at BIGINT,
   expires_at BIGINT,
   FOREIGN KEY (collector_id) REFERENCES collector(id),
