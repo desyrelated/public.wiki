@@ -37,9 +37,19 @@ host    all             all             ::1/128                 ident
 to  
   
 ```conf
+# "local" is for Unix domain socket connections only
 local   all             all                                     trust
-host    all             all             127.0.0.1/32            md5
-host    all             all             ::1/128                 md5
+# IPv4 local connections:
+host    all             pitzdaq             127.0.0.1/32            md5
+host    all             pitzdaq_rd          127.0.0.1/32         trust
+# IPv6 local connections:
+host    all             pitzdaq             ::1/128                 md5
+host    all             pitzdaq_rd          ::1/128                trust
+# Allow replication connections from localhost, by a user with the
+# replication privilege.
+#local   replication     postgres                                peer
+#host    replication     postgres        127.0.0.1/32            ident
+#host    replication     postgres        ::1/128                 ident
 ```
   
 then  
