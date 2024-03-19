@@ -81,6 +81,12 @@ within the psql we can add a new user (role) to Postgres
 ```sql
 CREATE ROLE pitzdaq WITH LOGIN PASSWORD 'ask-for-password' CREATEDB;
 ```
+
+```sql
+CREATE ROLE pitzdaq_rd;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO pitzdaq_rd;
+```
+
   
 We provide CREATEDB role to this new user.  
 Another thing that we do from this psql session is to create DB and set pitzdaq as an owner to this.  
