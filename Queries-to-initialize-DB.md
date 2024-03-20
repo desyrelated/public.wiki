@@ -134,22 +134,30 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- Function to prevent data_part time interval overlap
-CREATE OR REPLACE FUNCTION check_epoch_overlap()
+CREATE OR REPLACE FUNCTION check_epoch_overlap()                                                                                                                            
 RETURNS TRIGGER AS $$
+DECLARE
+  conflicting_entry_id INT;
+  conflicting_first_epoch_second BIGINT;
+  conflicting_last_epoch_second BIGINT;
 BEGIN
-  -- Check for overlapping intervals, ensuring no part of a new interval falls within an existing one for the same entry_id
-  IF EXISTS (
-    SELECT 1 FROM data_part
-    WHERE entry_id = NEW.entry_id AND ( 
-      (first_epoch_second < NEW.first_epoch_second AND last_epoch_second >= NEW.first_epoch_second) OR 
-      (first_epoch_second <= NEW.last_epoch_second AND last_epoch_second > NEW.last_epoch_second)
-    )
-  ) THEN
-    RAISE EXCEPTION 'Overlapping or adjacent epoch seconds are not allowed for the same entry_id.';
+  -- Attempt to find an existing interval that conflicts with the new one
+  SELECT entry_id, first_epoch_second, last_epoch_second INTO conflicting_entry_id, conflicting_first_epoch_second, conflicting_last_epoch_second
+  FROM data_part
+  WHERE entry_id = NEW.entry_id AND NOT (
+    last_epoch_second <= NEW.first_epoch_second OR
+    first_epoch_second >= NEW.last_epoch_second
+  )
+  LIMIT 1;
+
+  -- If a conflicting interval is found, raise an exception with details about the conflict
+  IF FOUND THEN
+    RAISE EXCEPTION '------ Overlapping or adjacent epoch seconds are not allowed for the same entry_id (%). Existing conflicting interval: [% to %]', conflicting_entry_id, conflicting_first_epoch_second, conflicting_last_epoch_second;
   END IF;
   RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
+
 
 CREATE OR REPLACE FUNCTION get_data_part_ids(
     entry_name VARCHAR,
