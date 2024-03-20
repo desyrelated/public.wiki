@@ -80,10 +80,12 @@ CREATE TABLE data_part (
   first_epoch_second BIGINT NOT NULL,
   last_epoch_second BIGINT NOT NULL,
   number INT,
-  UNIQUE(entry_id, file_id),  -- we have other unique pairs also, but let's skip for now
+  UNIQUE(entry_id, file_id),  
   FOREIGN KEY (entry_id) REFERENCES entry(id),
-  FOREIGN KEY (file_id) REFERENCES data_file(id)
-);  
+  FOREIGN KEY (file_id) REFERENCES data_file(id),
+  CHECK (first_epoch_second < last_epoch_second) -- This line enforces needed constraint
+  -- to prevent overlapping of regions trigger function will be used
+); 
   
 -- Create trigger functions and trigger   
   
