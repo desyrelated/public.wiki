@@ -151,6 +151,25 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+CREATE OR REPLACE FUNCTION get_data_part_ids(
+    entry_name VARCHAR,
+    start_time BIGINT,
+    end_time BIGINT
+)
+RETURNS SETOF INTEGER AS -- Adjusted to SETOF INTEGER to match the column type
+$$
+BEGIN
+    RETURN QUERY
+    SELECT data_part.id
+    FROM data_part
+    JOIN entry ON entry.id = data_part.entry_id
+    WHERE entry.name = entry_name
+      AND data_part.last_epoch_second >= start_time
+      AND data_part.first_epoch_second <= end_time;
+END;
+$$
+LANGUAGE plpgsql;
+
 CREATE TRIGGER check_epoch_overlap_trigger
 BEFORE INSERT OR UPDATE ON data_part
 FOR EACH ROW EXECUTE FUNCTION check_epoch_overlap();
