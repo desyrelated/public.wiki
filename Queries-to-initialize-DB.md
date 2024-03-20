@@ -132,6 +132,29 @@ BEGIN
     RETURN NEW;  
 END;  
 $$ LANGUAGE plpgsql;
+
+-- Function to prevent data_part time interval overlap
+CREATE OR REPLACE FUNCTION check_epoch_overlap()
+RETURNS TRIGGER AS $$
+BEGIN
+  -- Check for overlapping intervals, ensuring no part of a new interval falls within an existing one for the same entry_id
+  IF EXISTS (
+    SELECT 1 FROM data_part
+    WHERE entry_id = NEW.entry_id AND ( 
+      (first_epoch_second < NEW.first_epoch_second AND last_epoch_second >= NEW.first_epoch_second) OR 
+      (first_epoch_second <= NEW.last_epoch_second AND last_epoch_second > NEW.last_epoch_second)
+    )
+  ) THEN
+    RAISE EXCEPTION 'Overlapping or adjacent epoch seconds are not allowed for the same entry_id.';
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER check_epoch_overlap_trigger
+BEFORE INSERT OR UPDATE ON data_part
+FOR EACH ROW EXECUTE FUNCTION check_epoch_overlap();
+
   
 -- Create trigger to limit deletion from collector_type    
 CREATE TRIGGER trigger_check_row_count_during_deletion_from_collector_type 
