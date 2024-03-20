@@ -170,6 +170,28 @@ END;
 $$
 LANGUAGE plpgsql;
 
+
+CREATE OR REPLACE FUNCTION get_files_paths(
+    entry_name VARCHAR,
+    start_time BIGINT,
+    end_time BIGINT
+)
+RETURNS SETOF TEXT AS
+$$
+BEGIN
+    RETURN QUERY
+    SELECT data_file.path
+    FROM data_file
+    JOIN data_part ON data_part.file_id = data_file.id
+    JOIN entry ON entry.id = data_part.entry_id
+    WHERE entry.name = entry_name
+      AND data_part.last_epoch_second >= start_time
+      AND data_part.first_epoch_second <= end_time;
+END;
+$$
+LANGUAGE plpgsql;
+
+
 CREATE TRIGGER check_epoch_overlap_trigger
 BEFORE INSERT OR UPDATE ON data_part
 FOR EACH ROW EXECUTE FUNCTION check_epoch_overlap();
