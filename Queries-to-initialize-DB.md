@@ -163,7 +163,7 @@ FOR EACH ROW EXECUTE PROCEDURE check_row_count_in_delete(3, 'collector_type');
 
 -- Create a trigger to prevent overlap in the time interval of data_part    
 CREATE TRIGGER trigger_check_time_overlap_data_part 
-BEFORE INSERT ON data_part 
-FOR EACH ROW EXECUTE PROCEDURE check_epoch_overlap();
+BEFORE INSERT OR UPDATE ON data_part 
+FOR EACH ROW EXECUTE FUNCTION check_epoch_overlap();
 
 ```
