@@ -161,4 +161,9 @@ CREATE TRIGGER trigger_check_row_count_during_deletion_from_collector_type
 BEFORE DELETE ON collector_type 
 FOR EACH ROW EXECUTE PROCEDURE check_row_count_in_delete(3, 'collector_type');
 
+-- Create a trigger to prevent overlap in the time interval of data_part    
+CREATE TRIGGER trigger_check_time_overlap_data_part 
+BEFORE INSERT ON data_part 
+FOR EACH ROW EXECUTE PROCEDURE check_epoch_overlap();
+
 ```
