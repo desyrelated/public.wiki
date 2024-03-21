@@ -66,7 +66,8 @@ CREATE TABLE data_file (
   id SERIAL PRIMARY KEY,
   path TEXT UNIQUE NOT NULL,
   creator_collector_id INT,
-  file_creation_epoch_sec BIGINT,
+  possible_start BIGINT,
+  possible_end BIGINT,
   FOREIGN KEY (creator_collector_id) REFERENCES collector(id)
 );
 
