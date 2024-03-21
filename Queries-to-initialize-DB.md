@@ -148,7 +148,7 @@ BEGIN
   WHERE 
     (entry_id = NEW.entry_id) AND 
     (last_epoch_second > NEW.first_epoch_second) AND
-    first_epoch_second < NEW.last_epoch_second)
+    (first_epoch_second < NEW.last_epoch_second)
   LIMIT 1;
 
   -- If a conflicting interval is found, raise an exception with details about the conflict
