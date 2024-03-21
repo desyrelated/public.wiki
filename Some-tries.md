@@ -119,7 +119,7 @@ CREATE OR REPLACE FUNCTION insert_or_return_overlapped_data_part(
   last_epoch_second BIGINT
 ) AS $$
 BEGIN
-  RETURN QUERY SELECT dp.first_epoch_second, dp.last_epoch_second
+  SELECT INTO ret_table dp.first_epoch_second, dp.last_epoch_second
     FROM data_part dp
     WHERE 
       dp.entry_id = a_entry_id AND
@@ -131,6 +131,7 @@ BEGIN
     INSERT INTO data_part(entry_id, file_id, first_event_number, last_event_number, first_epoch_second, last_epoch_second) 
     VALUES(a_entry_id, a_file_id, a_first_ev_num, a_last_ev_num, a_first_epoch_second, a_last_epoch_second);
   END IF;
+  RETURN ret_table;
 END;
 $$ LANGUAGE plpgsql;
 ```  
