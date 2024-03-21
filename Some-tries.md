@@ -14,7 +14,7 @@ BEGIN
     WHERE 
       (entry_id = a_entry_id) AND
       (last_epoch_second > a_first_epoch_second) AND
-      (first_epoch_second < _last_epoch_second)
+      (first_epoch_second < a_last_epoch_second)
     LIMIT 1;
 END;
 $$ LANGUAGE plpgsql;
