@@ -119,19 +119,25 @@ CREATE OR REPLACE FUNCTION insert_or_return_overlapped_data_part(
   last_epoch_second BIGINT
 ) AS $$
 BEGIN
-  SELECT INTO ret_table dp.first_epoch_second, dp.last_epoch_second
-    FROM data_part dp
-    WHERE 
-      dp.entry_id = a_entry_id AND
-      dp.last_epoch_second > a_first_epoch_second AND
-      dp.first_epoch_second < a_last_epoch_second
-    LIMIT 1;
+  -- Try to find an overlapping interval
+  SELECT dp.first_epoch_second, dp.last_epoch_second INTO first_epoch_second, last_epoch_second
+  FROM data_part dp
+  WHERE dp.entry_id = a_entry_id
+    AND dp.last_epoch_second > a_first_epoch_second
+    AND dp.first_epoch_second < a_last_epoch_second
+  LIMIT 1;
   
-  IF NOT FOUND THEN
+  IF FOUND THEN
+    -- If an overlapping interval is found, return it
+    RETURN NEXT;
+    -- If function ends after RETURN NEXT, it returns the found interval
+  ELSE
+    -- If no overlap, insert the new record
     INSERT INTO data_part(entry_id, file_id, first_event_number, last_event_number, first_epoch_second, last_epoch_second) 
     VALUES(a_entry_id, a_file_id, a_first_ev_num, a_last_ev_num, a_first_epoch_second, a_last_epoch_second);
+    -- Do not use RETURN NEXT; so no row is returned, indicating an insertion was done
   END IF;
-  RETURN ret_table;
+  -- The function implicitly returns without returning a row if the insertion occurs
 END;
 $$ LANGUAGE plpgsql;
 ```  
