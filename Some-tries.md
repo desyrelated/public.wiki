@@ -1,4 +1,4 @@
-## Check epoch partly
+## Check epoch partly - only file
 
 ```sql  
 CREATE OR REPLACE FUNCTION check_epoch_overlap()                                                                                                                            
