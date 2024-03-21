@@ -1,25 +1,21 @@
 ```sql  
-CREATE OR REPLACE FUNCTION insert_or_return_conflicting_data_part()
-RETURNS TRIGGER AS $$
-DECLARE
-  conflicting_data RECORD;
+CREATE OR REPLACE FUNCTION return_data_part_overlap(
+  a_entry_id INT,
+  a_first_epoch_second BIGINT,
+  a_last_epoch_second BIGINT
+) RETURNS TABLE (
+  file_id INT,
+  first_epoch_second BIGINT,
+  last_epoch_second BIGINT
+) AS $$
 BEGIN
-  SELECT INTO conflicting_data file_id, first_epoch_second, last_epoch_second
+  RETURN QUERY SELECT file_id, first_epoch_second, last_epoch_second
     FROM data_part
-    WHERE entry_id = NEW.entry_id AND
-          (last_epoch_second > NEW.first_epoch_second) AND
-          (first_epoch_second < NEW.last_epoch_second)
+    WHERE 
+      (entry_id = a_entry_id) AND
+      (last_epoch_second > a_first_epoch_second) AND
+      (first_epoch_second < _last_epoch_second)
     LIMIT 1;
-  -- check if from trigger
-  IF TG_OP IS NOT NULL THEN
-    IF conflicting_data IS NOT NULL THEN 
-      -- If called from a trigger, raise an exception for overlapping intervals
-      RAISE EXCEPTION 'Overlapping interval: file_id=%, first_epoch_second=%, last_epoch_second=%',
-      conflicting_data.file_id, conflicting_data.first_epoch_second, conflicting_data.last_epoch_second;
-    END IF;
-  ELSE    -- else for `IF TG_OP IS NOT NULL THEN`
-    RETURN conflicting_data;
-  END IF; -- end for `IF TG_OP IS NOT NULL THEN`
-END  -- end for the function
+END;
 $$ LANGUAGE plpgsql;
 ```  
