@@ -146,8 +146,8 @@ BEGIN
   SELECT entry_id, first_epoch_second, last_epoch_second INTO conflicting_entry_id, conflicting_first_epoch_second, conflicting_last_epoch_second
   FROM data_part
   WHERE (entry_id = NEW.entry_id) AND
-    (last_epoch_second <= NEW.first_epoch_second) AND
-    (first_epoch_second >= NEW.last_epoch_second)
+    (last_epoch_second > NEW.first_epoch_second) AND
+    (first_epoch_second < NEW.last_epoch_second)
   LIMIT 1;
 
   -- If a conflicting interval is found, raise an exception with details about the conflict
