@@ -24,7 +24,8 @@ BEGIN
   END IF;
 
   -- Check for possible_start and possible_end constraints in the corresponding data_file
-  SELECT possible_start, possible_end INTO data_file_possible_start, data_file_possible_end
+  SELECT possible_start, possible_end 
+  INTO data_file_possible_start, data_file_possible_end
   FROM data_file
   WHERE id = NEW.file_id;
 
