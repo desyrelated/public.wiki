@@ -9,7 +9,8 @@ DECLARE
   data_file_possible_end BIGINT;
 BEGIN
   -- Attempt to find an existing interval that conflicts with the new one
-  SELECT entry_id, first_epoch_second, last_epoch_second INTO conflicting_entry_id, conflicting_first_epoch_second, conflicting_last_epoch_second
+  SELECT entry_id, first_epoch_second, last_epoch_second 
+  INTO conflicting_entry_id, conflicting_first_epoch_second, conflicting_last_epoch_second
   FROM data_part
   WHERE 
     (entry_id = NEW.entry_id) AND 
