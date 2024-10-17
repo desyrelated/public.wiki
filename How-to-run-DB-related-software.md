@@ -8,4 +8,4 @@ postgresql server in use is dads-spweiv.desy.de. This server is supported by HH 
   
 ## How to run DB-related software  
   
-The user ``pitzdaq`` is used by DAQ collectors 
+The user ``pitzdaq`` is used by DAQ collectors to insert data into existing tables. But before this DB tables should be created
