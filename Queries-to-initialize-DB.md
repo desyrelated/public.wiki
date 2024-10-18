@@ -87,6 +87,60 @@ CREATE TABLE data_part (
   CHECK (first_epoch_second < last_epoch_second) -- This line enforces needed constraint
   -- to prevent overlapping of regions trigger function will be used
 ); 
+
+-- 8. index_entry
+CREATE TABLE index_entry (
+  id SERIAL PRIMARY KEY,
+  entry_id INT NOT NULL,
+  index TEXT NOT NULL,
+  first_event_number BIGINT,
+  last_event_number BIGINT,
+  first_epoch_second BIGINT,
+  last_epoch_second BIGINT,
+  FOREIGN KEY (entry_id) REFERENCES entry(id),
+  UNIQUE(entry_id, index)
+); 
+
+-- 9. index_data_file
+CREATE TABLE index_data_file (
+  id SERIAL PRIMARY KEY,
+  data_file_id INT NOT NULL,
+  index TEXT NOT NULL,
+  FOREIGN KEY (data_file_id) REFERENCES data_file(id),
+  UNIQUE(data_file_id, index)
+);
+
+-- 10. index_data_part
+CREATE TABLE index_data_part (
+  id SERIAL PRIMARY KEY,
+  data_part_id INT NOT NULL,
+  index TEXT NOT NULL,
+  FOREIGN KEY (data_part_id) REFERENCES data_part(id),
+  UNIQUE(data_part_id, index)
+);
+
+-- 11. index_time_event_interval
+CREATE TABLE index_time_event_interval (
+  id SERIAL PRIMARY KEY,
+  index TEXT UNIQUE NOT NULL,
+  first_event_number BIGINT,
+  last_event_number BIGINT,
+  first_epoch_second BIGINT,
+  last_epoch_second BIGINT,
+  CHECK (
+    first_event_number IS NOT NULL OR
+    last_event_number IS NOT NULL OR
+    first_epoch_second IS NOT NULL OR
+    last_epoch_second IS NOT NULL
+  )
+);
+
+CREATE TABLE index_any (
+  id SERIAL PRIMARY KEY,
+  index TEXT UNIQUE NOT NULL,
+  any_data BYTEA NOT NULL,
+  UNIQUE(any_data, index)
+);
   
 -- Create trigger functions and trigger   
   
