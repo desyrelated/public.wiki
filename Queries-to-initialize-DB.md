@@ -92,7 +92,7 @@ CREATE TABLE data_part (
 CREATE TABLE index_entry (
   id SERIAL PRIMARY KEY,
   entry_id INT NOT NULL,
-  index TEXT NOT NULL,
+  index_txt TEXT NOT NULL,
   first_event_number BIGINT,
   last_event_number BIGINT,
   first_epoch_second BIGINT,
@@ -105,7 +105,7 @@ CREATE TABLE index_entry (
 CREATE TABLE index_data_file (
   id SERIAL PRIMARY KEY,
   data_file_id INT NOT NULL,
-  index TEXT NOT NULL,
+  index_txt TEXT NOT NULL,
   FOREIGN KEY (data_file_id) REFERENCES data_file(id),
   UNIQUE(data_file_id, index)
 );
@@ -114,7 +114,7 @@ CREATE TABLE index_data_file (
 CREATE TABLE index_data_part (
   id SERIAL PRIMARY KEY,
   data_part_id INT NOT NULL,
-  index TEXT NOT NULL,
+  index_txt TEXT NOT NULL,
   FOREIGN KEY (data_part_id) REFERENCES data_part(id),
   UNIQUE(data_part_id, index)
 );
@@ -122,7 +122,7 @@ CREATE TABLE index_data_part (
 -- 11. index_time_event_interval
 CREATE TABLE index_time_event_interval (
   id SERIAL PRIMARY KEY,
-  index TEXT UNIQUE NOT NULL,
+  index_txt TEXT UNIQUE NOT NULL,
   first_event_number BIGINT,
   last_event_number BIGINT,
   first_epoch_second BIGINT,
