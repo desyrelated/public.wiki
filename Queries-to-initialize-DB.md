@@ -137,9 +137,11 @@ CREATE TABLE index_time_event_interval (
 
 CREATE TABLE index_any (
   id SERIAL PRIMARY KEY,
-  index TEXT UNIQUE NOT NULL,
+  index_txt TEXT UNIQUE NOT NULL, 
   any_data BYTEA NOT NULL,
-  UNIQUE(any_data, index)
+  created_at BIGINT DEFAULT EXTRACT(EPOCH FROM now())::BIGINT,
+
+  UNIQUE(any_data, index_txt, created_at) 
 );
   
 -- Create trigger functions and trigger   
