@@ -139,7 +139,7 @@ CREATE TABLE index_any (
   id SERIAL PRIMARY KEY,
   index_txt TEXT UNIQUE NOT NULL, 
   any_data BYTEA NOT NULL,
-  created_at BIGINT DEFAULT EXTRACT(EPOCH FROM now())::BIGINT,
+  created_at BIGINT NOT NULL DEFAULT EXTRACT(EPOCH FROM now())::BIGINT,
 
   UNIQUE(any_data, index_txt, created_at) 
 );
