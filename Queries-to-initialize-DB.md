@@ -144,6 +144,22 @@ CREATE TABLE index_any (
   UNIQUE(any_data, index_txt, created_at) 
 );
   
--- Skip creating trigger functions and trigger   
+-- Skip creating trigger functions and trigger  
+
+
+-- creating triggers
+-- BRIN indexes for fast range scanning
+CREATE INDEX data_part_first_epoch_brin ON data_part USING BRIN (first_epoch_second);
+CREATE INDEX data_part_last_epoch_brin ON data_part USING BRIN (last_epoch_second);
+
+-- B-Tree indexes for fast lookups & sorting
+CREATE INDEX data_part_first_epoch_btree ON data_part (first_epoch_second);
+CREATE INDEX data_part_last_epoch_btree ON data_part (last_epoch_second);
+
+-- Index to optimize `pg_repack` ordering
+CREATE INDEX data_part_repack_order ON data_part (first_epoch_second, last_epoch_second);
+
+-- Entry name indexing
+CREATE INDEX entry_name_hash ON entry USING HASH (name); 
   
 ```
