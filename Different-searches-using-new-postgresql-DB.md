@@ -67,4 +67,17 @@ SELECT name, is_active FROM entry WHERE collect_address='PITZ.RF/LLRF.CONTROLLER
 ```  
   
 #### Get data files for ``'RF2__WG2_GUN__VREFL_PHASE_20141218'`` for `2025 Feb 16`  
-epoch range for this is [1739660401 - 1739746799]
+epoch range for this is [1739660401 - 1739746799]  
+```sql  
+SELECT 
+  data_part.id,
+  TO_TIMESTAMP(data_part.first_epoch_second) AS start,
+  TO_TIMESTAMP(data_part.last_epoch_second) AS end,
+  data_file.path
+FROM data_part
+JOIN data_file ON data_file.id=data_part.file_id 
+JOIN entry ON entry.id=data_part.entry_id
+WHERE 
+  entry.name='RF2__WG2_GUN__VREFL_PHASE_20141218' AND 
+  (data_part.last_epoch_second>=1739660401) AND (data_part.first_epoch_second<=1739746799);
+```
