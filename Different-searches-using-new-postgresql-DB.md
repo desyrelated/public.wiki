@@ -1,4 +1,9 @@
 ## Possible/interesting queries  
+  
+#### number of all entries in the DAQ  
+```sql  
+SELECT COUNT(*) FROM entry;
+```  
 
 #### Just list entries  
 ```sql  
