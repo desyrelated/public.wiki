@@ -4,6 +4,11 @@
 ```sql  
 SELECT COUNT(*) FROM entry;
 ```  
+  
+#### number of entries being actively collected  
+```sql  
+SELECT COUNT(*) FROM entry WHERE is_active=true;
+```  
 
 #### Just list entries  
 ```sql  
