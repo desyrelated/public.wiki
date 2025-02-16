@@ -65,3 +65,6 @@ WHERE entry.name ILIKE 'TDS_%';
 ```sql  
 SELECT name, is_active FROM entry WHERE collect_address='PITZ.RF/LLRF.CONTROLLER/WG2.GUN/VREFL.PHASE';
 ```  
+  
+#### Get data files for ``'RF2__WG2_GUN__VREFL_PHASE_20141218'`` for `2025 Feb 16`  
+epoch range for this is [1739660401 - 1739746799]
