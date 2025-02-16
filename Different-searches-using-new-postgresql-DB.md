@@ -80,4 +80,14 @@ JOIN entry ON entry.id=data_part.entry_id
 WHERE 
   entry.name='RF2__WG2_GUN__VREFL_PHASE_20141218' AND 
   (data_part.last_epoch_second>=1739660401) AND (data_part.first_epoch_second<=1739746799);
-```
+```  
+or use predefined function in db level  
+```sql  
+SELECT * FROM fetch_data('RF2__WG2_GUN__VREFL_PHASE_20141218', 1739660401, 1739746799);
+``` 
+```sql  
+SELECT * FROM fetch_data('RF2__WG2_GUN__VREFL_PHASE_20141218', 1739660401);  -- this will get data up to query time
+``` 
+```sql  
+SELECT * FROM fetch_data('RF2__WG2_GUN__VREFL_PHASE_20141218');  -- this will get data starting from 2025 Jan 01 to query time
+```  
