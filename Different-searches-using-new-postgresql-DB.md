@@ -58,7 +58,7 @@ SELECT
 FROM entry
 LEFT JOIN data_type ON data_type.id=entry.type_id
 LEFT JOIN collector ON collector.id=entry.collector_id
-WHERE entry.name ILIKE 'TDS__SP_Q_%';
+WHERE entry.name ILIKE 'TDS_%';
 ``` 
   
 #### Check if doocs address is being collected  
