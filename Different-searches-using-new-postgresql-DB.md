@@ -1,4 +1,6 @@
-### Just list entries  
+## Possible/interesting queries  
+
+#### Just list entries  
 ```sql  
 SELECT 
   entry.name AS entry,
