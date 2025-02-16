@@ -43,3 +43,8 @@ LEFT JOIN data_type ON data_type.id=entry.type_id
 LEFT JOIN collector ON collector.id=entry.collector_id
 WHERE entry.name='TDS__SP_Q_20170512';
 ```  
+  
+#### Check if doocs address is being collected  
+```sql  
+SELECT name, is_active FROM entry WHERE collect_address='PITZ.RF/LLRF.CONTROLLER/WG2.GUN/VREFL.PHASE';
+```  
