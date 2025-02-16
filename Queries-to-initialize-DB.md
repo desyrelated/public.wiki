@@ -159,6 +159,10 @@ CREATE INDEX data_part_last_epoch_btree ON data_part (last_epoch_second);
 -- Index to optimize `pg_repack` ordering
 CREATE INDEX data_part_repack_order ON data_part (first_epoch_second, last_epoch_second);
 
+-- composite index
+CREATE INDEX data_part_entry_time_interval_idx 
+ON data_part (entry_id, first_epoch_second, last_epoch_second);
+
 -- Entry name indexing
 CREATE INDEX entry_name_hash ON entry USING HASH (name); 
   
