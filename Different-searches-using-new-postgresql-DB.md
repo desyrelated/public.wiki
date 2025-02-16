@@ -44,6 +44,23 @@ LEFT JOIN collector ON collector.id=entry.collector_id
 WHERE entry.name='TDS__SP_Q_20170512';
 ```  
   
+#### get information on DAQ entries by pattern (doocs address etc.)
+```sql  
+SELECT 
+  entry.name AS entry,
+  entry.is_active AS active,
+  (CAST(data_type.id AS TEXT) || '(' || data_type.name || ')') AS dtype,
+  collector.name AS collector,
+  entry.collect_address AS doocsAdr,
+  entry.additional_data AS extraData,
+  COALESCE(TO_TIMESTAMP(entry.created_at)::TEXT, 'unknown') AS created,
+  COALESCE(TO_TIMESTAMP(entry.expires_at)::TEXT, 'never') AS expiration
+FROM entry
+LEFT JOIN data_type ON data_type.id=entry.type_id
+LEFT JOIN collector ON collector.id=entry.collector_id
+WHERE entry.name ILIKE 'TDS__SP_Q_%';
+``` 
+  
 #### Check if doocs address is being collected  
 ```sql  
 SELECT name, is_active FROM entry WHERE collect_address='PITZ.RF/LLRF.CONTROLLER/WG2.GUN/VREFL.PHASE';
