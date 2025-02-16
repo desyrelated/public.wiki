@@ -27,6 +27,7 @@ LEFT JOIN collector ON collector.id=entry.collector_id
 LIMIT 20;
 ```  
   
+#### get information on DAQ entry (doocs address etc.)
 ```sql  
 SELECT 
   entry.name AS entry,
