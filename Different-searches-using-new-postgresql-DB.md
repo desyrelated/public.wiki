@@ -91,3 +91,17 @@ SELECT * FROM fetch_data('RF2__WG2_GUN__VREFL_PHASE_20141218', 1739660401);  -- 
 ```sql  
 SELECT * FROM fetch_data('RF2__WG2_GUN__VREFL_PHASE_20141218');  -- this will get data starting from 2025 Jan 01 to query time
 ```  
+  
+#### Get indexed data
+```sql  
+SELECT
+    (get_byte(any_data.any_data, 3) << 24) +
+    (get_byte(any_data.any_data, 2) << 16) +
+    (get_byte(any_data.any_data, 1) << 8) +
+    (get_byte(any_data.any_data, 0)) AS int_value,
+	TO_TIMESTAMP(any_data.created_at) as created,
+	any_data.data_proto
+FROM any_data
+JOIN index_any ON index_any.any_data_id=any_data.id 
+WHERE index_any.index_txt ilike 'testi%';
+```  
