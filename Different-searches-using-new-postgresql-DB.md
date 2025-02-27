@@ -2,15 +2,18 @@
   
 #### let's first find all DAQ entries being collected by our system more than once  
 ```sql  
-SELECT *
+SELECT 
+  name, 
+  collect_address,
+  TO_TIMESTAMP(created_at)
 FROM data.entry e
 WHERE collect_address IS NOT NULL
 AND collect_address IN (
-    SELECT collect_address
-    FROM data.entry
-    WHERE collect_address IS NOT NULL
-    GROUP BY collect_address
-    HAVING COUNT(*) > 1
+  SELECT collect_address
+  FROM data.entry
+  WHERE collect_address IS NOT NULL
+  GROUP BY collect_address
+  HAVING COUNT(*) > 1
 );
 ```  
   
