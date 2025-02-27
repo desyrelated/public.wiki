@@ -20,6 +20,19 @@ SELECT
 FROM duplicate_entries
 ORDER BY duplicates_count DESC;
 ```  
+```sql  
+WITH duplicate_entries AS (
+  SELECT collect_address, COUNT(*) AS duplicates_count,
+    ARRAY_AGG(name || '(' || is_active::TEXT || ', ' || TO_TIMESTAMP(created_at)::TEXT || ')' 
+      ORDER BY created_at) AS duplicate_names
+  FROM data.entry
+  WHERE collect_address IS NOT NULL
+  GROUP BY collect_address
+  HAVING COUNT(*) > 1
+)
+SELECT count(*)
+FROM duplicate_entries;
+```
   
 #### number of all entries in the DAQ  
 ```sql  
