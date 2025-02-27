@@ -2,22 +2,23 @@
   
 #### let's first find all DAQ entries being collected by our system more than once  
 ```sql  
-SELECT 
-  name, 
-  collect_address,
-  CASE 
-    WHEN created_at IS NULL OR created_at < 0 THEN 'unknown'
-    ELSE TO_TIMESTAMP(created_at)::TEXT
-  END AS created_at
-FROM data.entry e
-WHERE collect_address IS NOT NULL
-AND collect_address IN (
-  SELECT collect_address
+WITH duplicate_entries AS (
+  SELECT collect_address, COUNT(*) AS duplicates_count,
+    ARRAY_AGG(name || '(' || is_active::TEXT || ', ' || TO_TIMESTAMP(created_at)::TEXT || ')' 
+      ORDER BY created_at) AS duplicate_names
   FROM data.entry
   WHERE collect_address IS NOT NULL
   GROUP BY collect_address
   HAVING COUNT(*) > 1
-);
+)
+SELECT 
+  collect_address, 
+  duplicates_count,
+  duplicate_names[1] AS duplicate1,
+  duplicate_names[2] AS duplicate2,
+  duplicate_names[3] AS duplicate3
+FROM duplicate_entries
+ORDER BY duplicates_count DESC;
 ```  
   
 #### number of all entries in the DAQ  
