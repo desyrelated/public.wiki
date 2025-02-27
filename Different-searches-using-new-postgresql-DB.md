@@ -34,6 +34,15 @@ SELECT count(*)
 FROM duplicate_entries;
 ```
   
+#### Check if doocs address is being collected  
+```sql  
+SELECT name, is_active FROM entry WHERE collect_address='PITZ.WATER/WCS/TDS/SETPOINT';
+```  
+or 
+```sql  
+SELECT name, is_active FROM entry WHERE collect_address ILIKE 'PITZ.%/WCS/tds/SeT%';
+```  
+  
 #### number of all entries in the DAQ  
 ```sql  
 SELECT COUNT(*) FROM entry;
