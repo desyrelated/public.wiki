@@ -34,6 +34,14 @@ SELECT count(*)
 FROM duplicate_entries;
 ```
   
+#### find entry using other names (keys)  
+```sql  
+SELECT entry.* 
+FROM entry 
+JOIN index_entry ON index_entry.entry_id=entry.id 
+WHERE index_entry.index_txt='Address of GUN Coupler PMT';
+``` 
+  
 #### Check if doocs address is being collected  
 ```sql  
 SELECT name, is_active FROM entry WHERE collect_address='PITZ.WATER/WCS/TDS/SETPOINT';
