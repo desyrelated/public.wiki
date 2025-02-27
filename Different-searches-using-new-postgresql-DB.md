@@ -5,7 +5,7 @@
 SELECT 
   name, 
   collect_address,
-  TO_TIMESTAMP(created_at)
+  TO_TIMESTAMP(created_at) AS created_at
 FROM data.entry e
 WHERE collect_address IS NOT NULL
 AND collect_address IN (
