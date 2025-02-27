@@ -1,5 +1,19 @@
 ## Possible/interesting queries  
   
+#### let's first find all DAQ entries being collected by our system more than once  
+```sql  
+SELECT *
+FROM data.entry e
+WHERE collect_address IS NOT NULL
+AND collect_address IN (
+    SELECT collect_address
+    FROM data.entry
+    WHERE collect_address IS NOT NULL
+    GROUP BY collect_address
+    HAVING COUNT(*) > 1
+);
+```  
+  
 #### number of all entries in the DAQ  
 ```sql  
 SELECT COUNT(*) FROM entry;
