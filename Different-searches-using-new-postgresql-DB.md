@@ -5,7 +5,10 @@
 SELECT 
   name, 
   collect_address,
-  TO_TIMESTAMP(created_at) AS created_at
+  CASE 
+    WHEN created_at IS NULL OR created_at < 0 THEN 'unknown'
+    ELSE TO_TIMESTAMP(created_at)::TEXT
+  END AS created_at
 FROM data.entry e
 WHERE collect_address IS NOT NULL
 AND collect_address IN (
